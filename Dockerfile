@@ -13,6 +13,11 @@ COPY bootstrap.sh /app/bootstrap.sh
 COPY build_dashboard.py /app/build_dashboard.py
 RUN chmod +x /app/bootstrap.sh
 
+# Branding assets — served at /static/assets/images/branding/...
+RUN mkdir -p /app/superset/static/assets/images/branding
+COPY branding/ /app/superset/static/assets/images/branding/
+RUN chown -R superset:superset /app/superset/static/assets/images/branding
+
 USER superset
 
 ENTRYPOINT ["/bin/bash", "/app/bootstrap.sh"]

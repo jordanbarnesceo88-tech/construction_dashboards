@@ -2,6 +2,14 @@ import os
 
 SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
 
+# ---------- Branding ----------
+APP_NAME = os.getenv("APP_NAME", "Dashboards")
+APP_ICON = os.getenv("APP_ICON", "/static/assets/images/branding/blank.svg")
+APP_ICON_WIDTH = int(os.getenv("APP_ICON_WIDTH", "0"))
+LOGO_TARGET_PATH = "/dashboard/list/"
+LOGO_TOOLTIP = APP_NAME
+FAVICONS = [{"href": "/static/assets/images/branding/favicon.svg"}]
+
 # Metadata DB: prefer Railway/Heroku-style DATABASE_URL (Postgres), fall back to local SQLite.
 _db_url = os.getenv("DATABASE_URL", "").strip()
 if _db_url:
