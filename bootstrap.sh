@@ -1,6 +1,13 @@
 #!/bin/bash
 set -e
 
+# Ensure DATABASE_URL is set for Superset to use Postgres
+if [ -z "$DATABASE_URL" ]; then
+  echo "[bootstrap] WARNING: DATABASE_URL not set, falling back to SQLite"
+else
+  export SQLALCHEMY_DATABASE_URI="$DATABASE_URL"
+fi
+
 echo "[bootstrap] upgrading metadata db..."
 superset db upgrade
 
